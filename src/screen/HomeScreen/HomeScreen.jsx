@@ -26,6 +26,10 @@ import img20 from '../../img/album20.jpg'
 import img21 from '../../img/album21.jpg'
 import img22 from '../../img/album22.jpg'
 import img23 from '../../img/album23.jpg'
+import summer2 from '../../img/summer_2.jpg'
+import summer3 from '../../img/summer_3.jpg'
+import summer4 from '../../img/summer_4.jpg'
+import summer5 from '../../img/summer_5.jpg'
 import img0 from '../../img/aboutHouse20.jpg'
 import sauna from '../../img/sauna.svg'
 import forest from '../../img/forest.svg'
@@ -37,6 +41,7 @@ import BookPlace from "../../components/BookPlace/BookPlace";
 import { Link } from "react-scroll";
 import Footer from "../../components/Footer/Footer";
 import Price from "../../components/Price/Price";
+import logo from '../../img/logo.svg'
 
 export const HomeScreen = () => {
     return(
@@ -46,6 +51,7 @@ export const HomeScreen = () => {
                 <section className={classes.home__main}>
                    <div className="g-container">
                         <div className={classes.home__main__wrapper}>
+                            <img src={logo} alt='Logo' className={classes.home__main__wrapper_mobileLogo}/>
                             <h1 className={classes.home__main__wrapper_h1}>Ваши незабываемые выходные на хуторе у живописной реки СУЛА в деревне Янушки</h1>
                             <h2 className={classes.home__main__wrapper_h2}>Проведите выходные на природе в объятиях леса и реки</h2>
                             <Link 
@@ -57,6 +63,14 @@ export const HomeScreen = () => {
                                     Забронировать
                             </Link>
                             <p className={classes.home__main__wrapper_bel}>Калi ласка, запрашаем да нас, паважаныя госцi !!!</p>
+                            <Link 
+                                className={classes.home__main__wrapper_buttonMobile}
+                                to="BlockBook"
+                                smooth={true}
+                                offset={-70}
+                                duration={500}>
+                                    Забронировать
+                            </Link>
                         </div >
                    </div>
                 </section>
@@ -125,7 +139,7 @@ export const HomeScreen = () => {
                         <div className={classes.home__aboutHomeMore__wrapper}>
                             <div className={classes.home__aboutHomeMore__wrapper__text}>
                                 <p className={classes.home__aboutHomeMore__wrapper__text_title}>
-                                Усадьба располагается на хуторе, в деревне Янушки (Брестское направление) 40 минут езды от кольцевой дороги в сторону г.п. Рубежевичи. Дом площадью 78 м. кв. , состоящий из 2 комнат и 6 спальных мест. Внутренняя обстановка напоминает квартиру – студию: из небольшой прихожей попадаешь в просторную комнату с компактной кухонной зоной. Далее идет вторая небольшая комната. Сан. узел. оборудован всем необходимым: унитаз с подогревом сиденья + биде. В доме имеется печь-камин, LCD телевизор (триколор), холодильник, микроволновая печь, полноценная кухня, предоставляется постельной белье, полотенца. Имеется мангал и угли для шашлыка.
+                                Усадьба располагается на хуторе, в деревне Янушки (Брестское направление) 40 минут езды от кольцевой дороги в сторону г.п. Рубежевичи. Дом площадью 78 м. кв. , состоящий из 2 комнат и 6 спальных мест. Внутренняя обстановка напоминает квартиру – студию: из небольшой прихожей попадаешь в просторную комнату с компактной кухонной зоной. Далее идет вторая небольшая комната. Санузел оборудован всем необходимым: унитаз с подогревом сиденья + биде. В доме имеется печь-камин, LCD телевизор (триколор), холодильник, микроволновая печь, полноценная кухня, предоставляется постельной белье, полотенца. Имеется мангал и угли для шашлыка.
                                 </p>
                                 <p className={classes.home__aboutHomeMore__wrapper__text_title_bel}></p>
                             </div>
@@ -138,6 +152,18 @@ export const HomeScreen = () => {
                     <div className="g-container">
                         <div className={classes.home__photoBlock__wrapper}>
                             <Carousel className={classes.home__photoBlock__wrapper__slider}>
+                                <div>
+                                    <img src={summer5} alt="Избушка 1"/>
+                                </div>
+                                <div>
+                                    <img src={summer2} alt="Избушка 1"/>
+                                </div>
+                                <div>
+                                    <img src={summer3} alt="Избушка 1"/>
+                                </div>
+                                <div>
+                                    <img src={summer4} alt="Избушка 1"/>
+                                </div>
                                 <div>
                                     <img src={img1} alt="Избушка 1"/>
                                 </div>

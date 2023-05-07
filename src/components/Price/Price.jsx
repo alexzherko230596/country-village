@@ -18,8 +18,8 @@ const Price = () => {
                             <div className={classes.price__wrapper__blocks__middle}>
                                 <p className={classes.price__wrapper__blocks__middle_text}>Понедельник - Четверг</p>
                             </div>
-                            <p className={classes.price__wrapper__blocks_price}>150 <br/> рублей</p>
-                            <p className={classes.price__wrapper__blocks_price_mobile}>150 рублей</p>
+                            <p className={classes.price__wrapper__blocks_price}>180 <br/> рублей</p>
+                            <p className={classes.price__wrapper__blocks_price_mobile}>180 рублей</p>
                         </div>
 
                         <div className={classes.price__wrapper__blocks__item}>
@@ -29,8 +29,8 @@ const Price = () => {
                             <div className={classes.price__wrapper__blocks__middle}>
                                 <p className={classes.price__wrapper__blocks__middle_text}>Пятница - Воскресенье</p>
                             </div>
-                            <p className={classes.price__wrapper__blocks_price}>200 <br/> рублей</p>
-                            <p className={classes.price__wrapper__blocks_price_mobile}>200 рублей</p>
+                            <p className={classes.price__wrapper__blocks_price}>250 <br/> рублей</p>
+                            <p className={classes.price__wrapper__blocks_price_mobile}>250 рублей</p>
                         </div>
                         
                         <div className={classes.price__wrapper__blocks__item}>
@@ -40,8 +40,8 @@ const Price = () => {
                             <div className={classes.price__wrapper__blocks__middle}>
                                 <p className={classes.price__wrapper__blocks__middle_text}>Праздничные дни</p>
                             </div>
-                            <p className={`${classes.price__wrapper__blocks_price} ${classes.price__wrapper__blocks_price_low}`}>Стоимость договорная</p>
-                            <p className={classes.price__wrapper__blocks_price_mobile}>Стоимость договорная</p>
+                            <p className={`${classes.price__wrapper__blocks_price} ${classes.price__wrapper__blocks_price_low}`}>Цена договорная</p>
+                            <p className={classes.price__wrapper__blocks_price_mobile}>Цена договорная</p>
                         </div>
                     </div>
                     <p className={classes.price__wrapper_more}>Дополнительные услуги</p>
