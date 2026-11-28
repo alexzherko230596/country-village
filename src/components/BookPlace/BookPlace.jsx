@@ -13,7 +13,7 @@ const BookPlace = () => {
 
     const handleForm = (e) => {
         console.log(name,phone)
-        e.preventDefault();
+        e.preventDefault()
         setLoadingForm(true)
         setErrorText('')
         var templateParams = {

@@ -40,8 +40,8 @@ const Price = () => {
                             <div className={classes.price__wrapper__blocks__middle}>
                                 <p className={classes.price__wrapper__blocks__middle_text}>Праздничные дни</p>
                             </div>
-                            <p className={`${classes.price__wrapper__blocks_price} ${classes.price__wrapper__blocks_price_low}`}>Стоимость договорная</p>
-                            <p className={classes.price__wrapper__blocks_price_mobile}>Стоимость договорная</p>
+                            <p className={`${classes.price__wrapper__blocks_price} ${classes.price__wrapper__blocks_price_low}`}>Цена договорная</p>
+                            <p className={classes.price__wrapper__blocks_price_mobile}>Цена договорная</p>
                         </div>
                     </div>
                     <p className={classes.price__wrapper_more}>Дополнительные услуги</p>
