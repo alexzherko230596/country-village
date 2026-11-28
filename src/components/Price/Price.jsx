@@ -18,8 +18,8 @@ const Price = () => {
                             <div className={classes.price__wrapper__blocks__middle}>
                                 <p className={classes.price__wrapper__blocks__middle_text}>Понедельник - Четверг</p>
                             </div>
-                            <p className={classes.price__wrapper__blocks_price}>150 <br/> рублей</p>
-                            <p className={classes.price__wrapper__blocks_price_mobile}>150 рублей</p>
+                            <p className={classes.price__wrapper__blocks_price}>280 <br/> рублей</p>
+                            <p className={classes.price__wrapper__blocks_price_mobile}>280 рублей</p>
                         </div>
 
                         <div className={classes.price__wrapper__blocks__item}>
@@ -29,8 +29,8 @@ const Price = () => {
                             <div className={classes.price__wrapper__blocks__middle}>
                                 <p className={classes.price__wrapper__blocks__middle_text}>Пятница - Воскресенье</p>
                             </div>
-                            <p className={classes.price__wrapper__blocks_price}>200 <br/> рублей</p>
-                            <p className={classes.price__wrapper__blocks_price_mobile}>200 рублей</p>
+                            <p className={classes.price__wrapper__blocks_price}>320 <br/> рублей</p>
+                            <p className={classes.price__wrapper__blocks_price_mobile}>320 рублей</p>
                         </div>
                         
                         <div className={classes.price__wrapper__blocks__item}>
@@ -47,7 +47,7 @@ const Price = () => {
                     <p className={classes.price__wrapper_more}>Дополнительные услуги</p>
                     <div className={classes.price__wrapper__service}>
                         <p>Баня</p>
-                        <p>130 рублей / сутки </p>
+                        <p>220 рублей / сутки </p>
                     </div>
                 </div>
             </div>
