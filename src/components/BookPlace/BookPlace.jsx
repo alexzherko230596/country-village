@@ -9,28 +9,46 @@ const BookPlace = () => {
     const [isFormSend, setFormSend] = useState(false)
     const [loadingForm, setLoadingForm] = useState(false)
     const [errorText, setErrorText] = useState('')
-    const form = useRef();
+    const sending = useRef(false)
 
-    const handleForm = (e) => {
-        console.log(name,phone)
-        e.preventDefault()
-        setLoadingForm(true)
+    const handleForm = async (event) => {
+        event.preventDefault()
+        if (sending.current) return
+
+        const serviceId = process.env.REACT_APP_MAIL_TEMPLATE
+        const templateId = process.env.REACT_APP_MESSAGE_TEMPLATE
+        const publicKey = process.env.REACT_APP_USER_NAME
+        const contactMessage = 'Свяжитесь с нами по телефону или в Telegram в разделе «Координаты».'
+
+        if (!serviceId || !templateId || !publicKey) {
+            setErrorText('Онлайн-заявки временно недоступны. ' + contactMessage)
+            return
+        }
+
+        sending.current = true
         setErrorText('')
-        var templateParams = {
-            name: name,
-            phone: phone
-        };
-        emailjs.send(process.env.REACT_APP_MAIL_TEMPLATE, process.env.REACT_APP_MESSAGE_TEMPLATE, templateParams, process.env.REACT_APP_USER_NAME)
-        .then((result) => {
-            setLoadingForm(false)
-            console.log(result)
+        setLoadingForm(true)
+        let timer
+        const timeoutError = new Error('Booking request timed out')
+        try {
+            const timeout = new Promise((_, reject) => {
+                timer = setTimeout(() => reject(timeoutError), 15000)
+            })
+            await Promise.race([
+                emailjs.send(serviceId, templateId, { name, phone }, publicKey),
+                timeout
+            ])
             setFormSend(true)
-        }, 
-        (error) => {
-                console.log(error.text);
-                setErrorText('Непредвиденная ошибка. Повторите попытку позже')
-                setLoadingForm(false)
-        });
+        } catch (error) {
+            const message = error === timeoutError
+                ? 'Не удалось подтвердить отправку заявки. '
+                : 'Не удалось отправить заявку. '
+            setErrorText(message + contactMessage)
+        } finally {
+            clearTimeout(timer)
+            sending.current = false
+            setLoadingForm(false)
+        }
     }
 
     const sendFormAgain = () => {
@@ -52,7 +70,7 @@ const BookPlace = () => {
                         </div>
                     :
                     !isFormSend ? 
-                        <form className={classes.book__wrapper__middle} onSubmit={handleForm} ref={form}>
+                        <form className={classes.book__wrapper__middle} onSubmit={handleForm}>
                             <div>
                                 <p className={classes.book__wrapper__middle_title}>Забронируй место прямо сейчас</p>
                                 <p className={classes.book__wrapper__middle_descr}>Оставьте свои данные и мы перезвоним для уточнения деталей</p>
@@ -68,9 +86,9 @@ const BookPlace = () => {
                                     value={phone}
                                     onChange={(e) => setPhone(e.target.value)}
                                     maxLength='20'/>
-                                <p className={classes.book__wrapper__middle_error}>{errorText}</p>
+                                <p role="alert" className={classes.book__wrapper__middle_error}>{errorText}</p>
                             </div>
-                            <button className={classes.book__wrapper__middle_btn} type = 'submit' onClick={handleForm} disabled={!name || !phone}>Отправить</button>
+                            <button className={classes.book__wrapper__middle_btn} type = 'submit' disabled={!name || !phone}>Отправить</button>
                         </form>
                     :
                         <div className={classes.book__wrapper__middle}>
