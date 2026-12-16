@@ -23,7 +23,7 @@ export const Map = () => (
                 <MapContainer className={classes.canvas} center={location} zoom={14} scrollWheelZoom={false}>
                     <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
                         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
-                    <Marker position={location} icon={marker} alt="Хутор в Янушках" />
+                    <Marker position={location} icon={marker} alt="Избушка в Янушках" />
                 </MapContainer>
             </div>
         </div>

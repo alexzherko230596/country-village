@@ -29,7 +29,7 @@ export const Header = () => {
                 }
             }}>
             <div className={styles.bar}>
-                <a href="#top" onClick={() => setOpen(false)}><img src={logo} alt="Янушки — на главную" /></a>
+                <a href="#top" onClick={() => setOpen(false)}><img src={logo} alt="Избушка в Янушках — на главную" /></a>
                 <button ref={toggle} aria-expanded={open} aria-controls="navigation"
                     aria-label={open ? "Закрыть меню" : "Открыть меню"} onClick={() => setOpen(!open)}>
                     <svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">

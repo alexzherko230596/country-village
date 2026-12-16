@@ -15,7 +15,7 @@ export const HomeScreen = () => {
                 <section className={classes.hero} id="top">
                     <div className="g-container">
                         <h1>
-                            Хутор{' '}
+                            Избушка{' '}
                             <svg aria-hidden="true" viewBox="0 0 116 54" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                                 <path d="M3 49Q38 22 111 12M23 36Q30 19 52 5M37 30L68 4M54 25L83 5M70 20L98 6M86 17L108 9M24 36Q40 34 62 47M40 29L78 41M56 24L94 34M73 19L103 26M88 16L112 19" />
                             </svg>

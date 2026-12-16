@@ -7,7 +7,7 @@ const Footer = () => (
         <div className="g-container">
             <div className={styles.links}>
                 <div>
-                    <a href="#top"><img src={logo} alt="Хутор в Янушках" /></a>
+                    <a href="#top"><img src={logo} alt="Избушка в Янушках" /></a>
                     <a href="#BlockMap">Деревня Янушки ↗</a>
                 </div>
                 <nav aria-label="Разделы сайта">
@@ -24,7 +24,7 @@ const Footer = () => (
                 </div>
             </div>
             <div className={styles.bottom}>
-                <small>© {new Date().getFullYear()} Усадьба «В Янушках»</small>
+                <small>© {new Date().getFullYear()} «Избушка в Янушках»</small>
                 <a href="#top">Наверх ↑</a>
             </div>
         </div>
