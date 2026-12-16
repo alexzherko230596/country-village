@@ -95,23 +95,14 @@
         background: linear-gradient(transparent 25%, #0c1a13ed);
     }
 
-    span {
-        align-self: flex-start;
-        padding: 8px 13px;
-        background: #14251ddd;
-        border-radius: 24px;
-        font-size: 14px;
-        font-weight: 500;
-        margin-bottom: auto;
-    }
-
-    h3 { margin-top: 62px; }
-    p { margin-top: 8px; font-size: 24px; font-weight: 600; }
+    h3 { margin-top: auto; }
+    p { margin-top: 8px; font-size: 19px; font-weight: 600; }
     small { font-size: 16px; font-weight: 500; }
 }
 
 @media (max-width: 820px) {
     .layout { grid-template-columns: 1fr; gap: 14px; }
+    .sauna { min-height: 210px; }
     .sauna img { object-position: center 60%; }
 }
 
@@ -125,6 +116,6 @@
         .holiday { font-size: 14px; white-space: normal; }
         a { align-self: stretch; font-size: 15px; padding: 14px 8px; gap: 10px; }
     }
-    .sauna h3 { margin-top: 46px; }
-    .sauna p { font-size: 21px; }
+
+    .sauna p { font-size: 16px; }
 }

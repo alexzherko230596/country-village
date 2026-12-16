@@ -16,10 +16,14 @@ export const HomeScreen = () => {
                     <div className="g-container">
                         <h1>
                             Избушка{' '}
-                            <svg aria-hidden="true" viewBox="0 0 116 54" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                                <path d="M3 49Q38 22 111 12M23 36Q30 19 52 5M37 30L68 4M54 25L83 5M70 20L98 6M86 17L108 9M24 36Q40 34 62 47M40 29L78 41M56 24L94 34M73 19L103 26M88 16L112 19" />
-                            </svg>
-                            <em>в Янушках</em>
+                            <em>в Янушках
+                                <svg aria-hidden="true" viewBox="0 0 64 58" fill="none" stroke="currentColor"
+                                    strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M3 32 28 11l25 21M9 27v25h38V27M4 52h51M36 17v-6h7v12" />
+                                    <path d="M39 6c-3-5 5-2 8-4M23 52V35h10v17M15 33h4m-4 6h4m-4 6h4m18-12h4m-4 6h4m-4 6h4" />
+                                    <circle cx="28" cy="25" r="3" />
+                                </svg>
+                            </em>
                         </h1>
                         <p>Уютный дом у реки Сулы на опушке соснового леса</p>
                         <span>58 км от МКАД · До 6 гостей · Баня на дровах</span>

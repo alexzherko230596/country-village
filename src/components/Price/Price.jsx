@@ -30,9 +30,8 @@ const Price = () => (
                 </div>
                 <div className={styles.sauna}>
                     <img src={`${process.env.PUBLIC_URL}/gallery/4.webp`} loading="lazy" alt="Комната отдыха в бане" />
-                    <span>Оплачивается отдельно</span>
                     <h3>Баня на дровах</h3>
-                    <p>220 BYN <small>за сутки</small></p>
+                    <p>По договорённости</p>
                 </div>
             </div>
         </div>
