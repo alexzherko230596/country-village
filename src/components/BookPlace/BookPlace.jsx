@@ -1,5 +1,7 @@
+import Messengers from '../Messengers';
 import React, {useState, useRef} from "react";
 import classes from './BookPlace.module.scss'
+import { track } from '../../analytics';
 import emailjs from '@emailjs/browser';
 
 const serviceId = process.env.REACT_APP_MAIL_TEMPLATE
@@ -40,6 +42,7 @@ const BookPlace = () => {
                 timeout
             ])
             setFormSend(true)
+            track('booking_sent')
         } catch (error) {
             const message = error === timeoutError
                 ? 'Не удалось подтвердить отправку заявки. '
@@ -89,12 +92,7 @@ const BookPlace = () => {
                             </form>
                         )}
                         <div className={classes.links}>
-                            <a href="https://t.me/paphnutiy1976">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M2 11 21 3q1.6-.6 1.1 1.6L19 20q-.3 1.6-2 .6l-7-5.2 7.6-7.1q.7-.8-.4-.3L7.5 14 2 12.3q-1.6-.6 0-1.3Z"/>
-                                </svg>
-                                @paphnutiy1976
-                            </a>
+                            <Messengers />
                             <div>
                                 <a href="tel:+375293482358">+375 29 348-23-58</a>
                                 <a href="tel:+375296516568">+375 29 651-65-68</a>

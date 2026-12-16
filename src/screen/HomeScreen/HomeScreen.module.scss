@@ -43,7 +43,7 @@
     background:
         linear-gradient(to bottom, #0c201da8, transparent 38%),
         linear-gradient(90deg, #0a201ae0, #12271d8c 46%, transparent 85%),
-        url(../../img/summer1.jpg) center bottom / cover no-repeat;
+        url(../../img/hero.webp) center bottom / cover no-repeat;
     min-height: clamp(640px, 90svh, 880px);
     align-items: center;
     color: white;
@@ -83,7 +83,7 @@
     .hero {
         min-height: 85svh;
         padding: 108px 0 52px;
-        background-image: linear-gradient(#0b231ca8, #0b231c88 70%, #0b231c55), url(../../img/summer1.jpg);
+        background-image: linear-gradient(#0b231ca8, #0b231c88 70%, #0b231c55), url(../../img/hero.webp);
         background-position: center bottom;
         background-size: cover;
         h1 { font-size: min(13.5vw, 72px); }

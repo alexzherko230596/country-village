@@ -78,7 +78,7 @@
 .toolbar {
     span, strong { flex: 1; }
     span { text-align: center; }
-    button:first-child { font-size: 16px; padding: 0 14px; }
+    button:first-child { display: inline-flex; align-items: center; gap: 5px; font-size: 16px; line-height: 1.25; padding: 0 14px 0 10px; }
 }
 
 .filters {
@@ -107,9 +107,17 @@
 .controls {
     justify-content: center;
     text-align: center;
-    button { font: 38px/1 Arial, sans-serif; background: #ffffff35; }
+    button {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: #ffffff35;
+    }
     @media (min-width: 800px) {
-        button { position: absolute; top: 48%; left: 2%; background: #14251ddd; border: 1px solid #fff9; width: 56px; height: 56px; }
+        button { position: absolute; top: 50%; transform: translateY(-50%); left: 2%; background: #14251ddd; border: 1px solid #fff9; width: 56px; height: 56px; }
         button:last-child { left: auto; right: 2%; }
     }
 }

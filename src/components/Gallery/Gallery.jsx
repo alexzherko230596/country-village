@@ -57,6 +57,7 @@ export default function Gallery() {
     const touch = useRef(null);
     const [group, setGroup] = useState("Все");
     const [index, setIndex] = useState(null);
+    const [opened, setOpened] = useState(false);
     const [zoom, setZoom] = useState(false);
     const items = group === "Все" ? photos : photos.filter(p => groups[group].includes(p.id));
     const current = items[index];
@@ -74,6 +75,7 @@ export default function Gallery() {
     function open(photo) {
         setGroup("Все");
         select(photo ? photos.indexOf(photo) : null);
+        setOpened(true);
         dialog.current.showModal();
     }
 
@@ -108,14 +110,20 @@ export default function Gallery() {
                     Показать все {photos.length} фото
                 </button>
             </div>
-            <dialog ref={dialog} className={styles.dialog} aria-label="Фотографии хутора"
+            <dialog onClose={() => setOpened(false)} ref={dialog} className={styles.dialog} aria-label="Фотографии хутора"
                 onKeyDown={event => {
                     if (!current || zoom) return;
                     if (event.key === "ArrowRight") move(1);
                     if (event.key === "ArrowLeft") move(-1);
                 }}>
                 <div className={styles.toolbar}>
-                    {current ? <button onClick={() => select(null)}>‹ К фото</button> : <strong>Фотографии</strong>}
+                    {current ? <button onClick={() => select(null)}>
+                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M16 4 8 12l8 8" />
+                        </svg>
+                        К фото
+                    </button> : <strong>Фотографии</strong>}
                     {current && <span aria-live="polite">{index + 1} / {items.length}</span>}
                     {current && <button aria-label={zoom ? "Уменьшить" : "Увеличить"} onClick={() => setZoom(!zoom)}>{zoom ? "−" : "+"}</button>}
                     <button aria-label="Закрыть" onClick={() => dialog.current.close()}>×</button>
@@ -127,9 +135,19 @@ export default function Gallery() {
                         <img src={current.src} alt={current.alt} onClick={() => setZoom(!zoom)} />
                     </div>
                     <div className={styles.controls}>
-                        <button aria-label="Предыдущее фото" onClick={() => move(-1)}>‹</button>
+                        <button aria-label="Предыдущее фото" onClick={() => move(-1)}>
+                            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M16 4 8 12l8 8" />
+                            </svg>
+                        </button>
                         <span>{current.alt}</span>
-                        <button aria-label="Следующее фото" onClick={() => move(1)}>›</button>
+                        <button aria-label="Следующее фото" onClick={() => move(1)}>
+                            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M8 4l8 8-8 8" />
+                            </svg>
+                        </button>
                     </div>
                 </> : <>
                     <div className={styles.filters}>
@@ -138,7 +156,7 @@ export default function Gallery() {
                         ))}
                     </div>
                     <div className={styles.grid} key={group}>
-                        {items.map((photo, i) => (
+                        {opened && items.map((photo, i) => (
                             <button key={photo.id} onClick={() => select(i)}>
                                 <img src={photo.src} alt={photo.alt} loading="lazy" />
                             </button>
