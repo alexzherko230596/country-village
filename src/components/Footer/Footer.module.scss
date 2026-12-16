@@ -1,148 +1,30 @@
-.footer{
-    margin-top: 80px;
-    width: 100%;
-    background: rgba(255, 255, 255, 0.1);
-    min-height: 260px;
-    // align-items: center;
+.footer {
+    background: #172f21;
+    padding: 48px 0 24px;
+    a { color: inherit; text-decoration: none; padding: 7px 0; }
+    a:hover { text-decoration: underline; }
+    img { width: 174px; }
+}
+
+.links {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+    nav, div { display: flex; flex-direction: column; align-items: flex-start; }
+}
+
+.bottom {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff38;
+    flex-direction: row;
     justify-content: space-between;
-    display: flex;
-
-    &__wrapper{
-
-        align-items: center;
-        margin-top: 32px;
-        margin-bottom: 24px;
-        height: 100%;
-        justify-content: space-between;
-
-        &_logo{
-            width: 200px;
-            height: 55px;
-        }
-
-        &__info{
-            flex-direction: row;
-            justify-content: space-between;
-            width: 100%;
-            margin-top: 40px;
-
-            &__item{
-                flex-direction: row;
-                align-items: center;
-
-                &_img{
-                    width: 32px;
-                    height: 32px;
-                }
-
-                &_title{
-                    margin-left: 12px;
-                    font-weight: 600;
-                    font-size: 16px;
-                    line-height: 20px;
-                    color: #E6DBCA;
-                }
-            }
-        }
-
-        &_final{
-            margin-top: 32px;
-            font-weight: 400;
-            font-size: 14px;
-            line-height: 20px;
-            color: #E6DBCA;
-        }
-    }
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-@media only screen and (max-width: 992px) {
-    .footer{
-        margin-top: 80px;
-        width: 100%;
-        background: rgba(255, 255, 255, 0.1);
-        min-height: 260px;
-    
-        &__wrapper{
-    
-            &_logo{
-                width: 140px;
-                height: 55px;
-            }
-    
-            &__info{
-
-                &__item{
-    
-                    &_img{
-                        width: 24px;
-                        height: 24px;
-                    }
-    
-                    &_title{
-                        margin-left: 12px;
-                        font-weight: 600;
-                        font-size: 13px;
-                        line-height: 20px;
-                        color: #E6DBCA;
-                    }
-                }
-            }
-    
-            &_final{
-                margin-top: 32px;
-                font-weight: 400;
-                font-size: 13px;
-                line-height: 20px;
-                color: #E6DBCA;
-            }
-        }
-    }
-}
-
-
-@media only screen and (max-width: 767px) {
-    .footer{
-        margin-top: 80px;
-        width: 100%;
-        background: rgba(255, 255, 255, 0.1);
-        min-height: 260px;
-    
-        &__wrapper{
-    
-            &_logo{
-                width: 140px;
-                height: 55px;
-            }
-    
-            &__info{
-
-                flex-direction: column;
-
-                &__item{
-                    margin-top: 24px;
-    
-                    &_img{
-                        width: 36px;
-                        height: 36px;
-                    }
-    
-                    &_title{
-                        margin-left: 12px;
-                        font-weight: 600;
-                        font-size: 16px;
-                        line-height: 20px;
-                        color: #E6DBCA;
-                    }
-                }
-            }
-    
-            &_final{
-                margin-top: 32px;
-                font-weight: 400;
-                font-size: 13px;
-                line-height: 20px;
-                color: #E6DBCA;
-            }
-        }
-    }
+@media (max-width: 760px) {
+    .links { grid-template-columns: 1fr; gap: 20px; }
+    .links nav { display: grid; grid-template-columns: 1fr 1fr; font-size: 14px; }
 }

@@ -2,6 +2,10 @@ import React, {useState, useRef} from "react";
 import classes from './BookPlace.module.scss'
 import emailjs from '@emailjs/browser';
 
+const serviceId = process.env.REACT_APP_MAIL_TEMPLATE
+const templateId = process.env.REACT_APP_MESSAGE_TEMPLATE
+const publicKey = process.env.REACT_APP_USER_NAME
+
 const BookPlace = () => {
 
     const [name, setName] = useState('')
@@ -15,10 +19,7 @@ const BookPlace = () => {
         event.preventDefault()
         if (sending.current) return
 
-        const serviceId = process.env.REACT_APP_MAIL_TEMPLATE
-        const templateId = process.env.REACT_APP_MESSAGE_TEMPLATE
-        const publicKey = process.env.REACT_APP_USER_NAME
-        const contactMessage = 'Свяжитесь с нами по телефону или в Telegram в разделе «Координаты».'
+        const contactMessage = 'Позвоните нам или напишите в Telegram.'
 
         if (!serviceId || !templateId || !publicKey) {
             setErrorText('Онлайн-заявки временно недоступны. ' + contactMessage)
@@ -57,52 +58,48 @@ const BookPlace = () => {
         setPhone('')
     }
 
-    return(
+    return (
         <section className={classes.book} id="BlockBook">
             <div className="g-container">
-                <div className={classes.book__wrapper}>
-                    <div className={classes.book__wrapper__left}>
-                        <img alt="lake" src={require('../../img/leftImage.jpg')} className={classes.book__wrapper__left_img}/>
-                    </div>
-                    {loadingForm ? 
-                        <div className={classes.book__wrapper__middleLoading}>
-                            <div className={classes.book__wrapper__middleLoading_loading} />
-                        </div>
-                    :
-                    !isFormSend ? 
-                        <form className={classes.book__wrapper__middle} onSubmit={handleForm}>
-                            <div>
-                                <p className={classes.book__wrapper__middle_title}>Забронируй место прямо сейчас</p>
-                                <p className={classes.book__wrapper__middle_descr}>Оставьте свои данные и мы перезвоним для уточнения деталей</p>
-                                <input 
-                                    placeholder="Имя"
-                                    className={classes.book__wrapper__middle_input} 
-                                    value={name}
-                                    onChange={(e) => setName(e.target.value)}
-                                    maxLength='20'/>
-                                <input 
-                                    placeholder="Номер телефона"
-                                    className={classes.book__wrapper__middle_input2} 
-                                    value={phone}
-                                    onChange={(e) => setPhone(e.target.value)}
-                                    maxLength='20'/>
-                                <p role="alert" className={classes.book__wrapper__middle_error}>{errorText}</p>
+                <div className={classes.panel}>
+                    <img className={classes.photo} src={process.env.PUBLIC_URL + "/gallery/7.webp"} alt="Беседка у пруда на хуторе" loading="lazy" />
+                    <div className={classes.contact}>
+                        {isFormSend ? (
+                            <div role="status">
+                                <h3>Спасибо за заявку!</h3>
+                                <p>Мы перезвоним, чтобы уточнить даты и условия проживания.</p>
+                                <button onClick={sendFormAgain}>Новая заявка</button>
                             </div>
-                            <button className={classes.book__wrapper__middle_btn} type = 'submit' disabled={!name || !phone}>Отправить</button>
-                        </form>
-                    :
-                        <div className={classes.book__wrapper__middle}>
+                        ) : (
+                            <form onSubmit={handleForm}>
+                                <h2>Забронировать дом</h2>
+                                <p>Оставьте имя и телефон. Мы перезвоним, чтобы уточнить даты и стоимость.</p>
+                                <label>Имя
+                                    <input required placeholder="Ваше имя" autoComplete="name" value={name} maxLength={40}
+                                        onChange={e => setName(e.target.value)} />
+                                </label>
+                                <label>Телефон
+                                    <input required type="tel" placeholder="+375 (__) ___-__-__" autoComplete="tel" value={phone} maxLength={24}
+                                        onChange={e => setPhone(e.target.value)} />
+                                </label>
+                                {errorText && <p role="alert">{errorText}</p>}
+                                <button disabled={loadingForm || !name.trim() || !phone.trim()}>
+                                    {loadingForm ? "Отправляем…" : "Отправить заявку"}
+                                </button>
+                            </form>
+                        )}
+                        <div className={classes.links}>
+                            <a href="https://t.me/paphnutiy1976">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M2 11 21 3q1.6-.6 1.1 1.6L19 20q-.3 1.6-2 .6l-7-5.2 7.6-7.1q.7-.8-.4-.3L7.5 14 2 12.3q-1.6-.6 0-1.3Z"/>
+                                </svg>
+                                @paphnutiy1976
+                            </a>
                             <div>
-                                <p className={classes.book__wrapper__middle_title}>Спасибо за заявку</p>
-                                <p className={classes.book__wrapper__middle_descr}>Наши менеджеры свяжутся с вами в ближайщее время</p>
-                                <p className={classes.book__wrapper__middle_name}>Имя: <span>{name}</span></p>
-                                <p className={classes.book__wrapper__middle_name}>Номер телефона: <span>{phone}</span></p>
+                                <a href="tel:+375293482358">+375 29 348-23-58</a>
+                                <a href="tel:+375296516568">+375 29 651-65-68</a>
                             </div>
-                            <button className={classes.book__wrapper__middle_btn} onClick = {sendFormAgain}>Отправить еще одну форму</button>
                         </div>
-                    }
-                    <div className={classes.book__wrapper__right}>
-                    <img alt="lake" src={require('../../img/rightMenu.jpg')} className={classes.book__wrapper__right_img}/>
                     </div>
                 </div>
             </div>

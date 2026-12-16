@@ -1,58 +1,42 @@
 import React from "react";
-import classes from './Price.module.scss'
-import cottage from '../../img/cottage.svg'
+import styles from "./Price.module.scss";
 
-const Price = () => {
-
-    return(
-        <section className={classes.price} id="blockPrice">
-            <img src={cottage} className={classes.price_img} alt="cottage"/>
-            <div className="g-container">
-                <div className={classes.price__wrapper}>
-                    <h2>Стоимость</h2>
-                    <div className={classes.price__wrapper__blocks}>
-                        <div className={classes.price__wrapper__blocks__item}>
-                            <div className={classes.price__wrapper__blocks__item__type}>
-                                <p className={classes.price__wrapper__blocks__item__type_title}>Будние дни</p>
-                            </div>
-                            <div className={classes.price__wrapper__blocks__middle}>
-                                <p className={classes.price__wrapper__blocks__middle_text}>Понедельник - Четверг</p>
-                            </div>
-                            <p className={classes.price__wrapper__blocks_price}>280 <br/> рублей</p>
-                            <p className={classes.price__wrapper__blocks_price_mobile}>280 рублей</p>
+const Price = () => (
+    <section className={styles.price} id="blockPrice" aria-labelledby="price-title">
+        <div className="g-container">
+            <h2 id="price-title">Стоимость</h2>
+            <div className={styles.layout}>
+                <div className={styles.house}>
+                    <h3>Аренда дома</h3>
+                    <dl>
+                        <div>
+                            <dt>Будни <small>Понедельник — четверг</small></dt>
+                            <dd>280 <span>BYN</span></dd>
                         </div>
-
-                        <div className={classes.price__wrapper__blocks__item}>
-                            <div className={`${classes.price__wrapper__blocks__item__type} ${classes.price__wrapper__blocks__item__type_middle}`}>
-                                <p className={classes.price__wrapper__blocks__item__type_title}>Выходние дни</p>
-                            </div>
-                            <div className={classes.price__wrapper__blocks__middle}>
-                                <p className={classes.price__wrapper__blocks__middle_text}>Пятница - Воскресенье</p>
-                            </div>
-                            <p className={classes.price__wrapper__blocks_price}>320 <br/> рублей</p>
-                            <p className={classes.price__wrapper__blocks_price_mobile}>320 рублей</p>
+                        <div>
+                            <dt>Выходные <small>Пятница — воскресенье</small></dt>
+                            <dd>320 <span>BYN</span></dd>
                         </div>
-                        
-                        <div className={classes.price__wrapper__blocks__item}>
-                            <div className={`${classes.price__wrapper__blocks__item__type} ${classes.price__wrapper__blocks__item__type_high}`}>
-                                <p className={classes.price__wrapper__blocks__item__type_title}>Праздничные дни</p>
-                            </div>
-                            <div className={classes.price__wrapper__blocks__middle}>
-                                <p className={classes.price__wrapper__blocks__middle_text}>Праздничные дни</p>
-                            </div>
-                            <p className={`${classes.price__wrapper__blocks_price} ${classes.price__wrapper__blocks_price_low}`}>Цена договорная</p>
-                            <p className={classes.price__wrapper__blocks_price_mobile}>Цена договорная</p>
+                        <div>
+                            <dt>Праздники</dt>
+                            <dd className={styles.holiday}>По договорённости</dd>
                         </div>
-                    </div>
-                    <p className={classes.price__wrapper_more}>Дополнительные услуги</p>
-                    <div className={classes.price__wrapper__service}>
-                        <p>Баня</p>
-                        <p>220 рублей / сутки </p>
-                    </div>
+                    </dl>
+                    <a href="#BlockBook">Забронировать дом
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                            <path d="M3 12h17m-7-7 7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+                <div className={styles.sauna}>
+                    <img src={`${process.env.PUBLIC_URL}/gallery/4.webp`} loading="lazy" alt="Комната отдыха в бане" />
+                    <span>Оплачивается отдельно</span>
+                    <h3>Баня на дровах</h3>
+                    <p>220 BYN <small>за сутки</small></p>
                 </div>
             </div>
-        </section>
-    )
-}
+        </div>
+    </section>
+);
 
-export default Price
+export default Price;

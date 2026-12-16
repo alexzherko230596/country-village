@@ -1,0 +1,128 @@
+.gallery {
+    margin: clamp(52px, 7vw, 100px) 0;
+    h2 { font-size: clamp(25px, 3vw, 38px); margin: 0 0 28px; }
+    button {
+        cursor: pointer;
+        color: inherit;
+        border: none;
+        background: transparent;
+        font: inherit;
+        padding: 0;
+        &:focus-visible { outline: 3px solid #ffc672; outline-offset: -4px; }
+    }
+    .show {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: absolute;
+        bottom: 20px;
+        right: 50px;
+        padding: 15px 20px;
+        color: #172f21;
+        background: #fff7ea;
+        font-weight: 600;
+        border-radius: 10px;
+        box-shadow: 0 2px 12px #0004;
+        &:hover { background: white; }
+    }
+}
+
+.preview, .grid {
+    display: grid;
+    gap: 8px;
+    button { overflow: hidden; min-height: 0; min-width: 0; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+    button:hover img { transform: scale(1.035); }
+}
+
+.preview {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    aspect-ratio: 2.45;
+    overflow: hidden;
+    border-radius: 18px;
+    button:first-child { grid-area: 1 / 1 / 3 / 3; }
+}
+
+:global(html:has(dialog[open])) { overflow: hidden; }
+
+.dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: #101914;
+    color: white;
+    &[open] { display: flex; flex-direction: column; }
+    button:hover { background-color: #ffffff30; }
+}
+
+.toolbar, .controls, .filters {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 3vw;
+    button {
+        background: #ffffff18;
+        border-radius: 32px;
+        min-width: 46px;
+        min-height: 46px;
+        font-size: 30px;
+    }
+}
+
+.toolbar {
+    span, strong { flex: 1; }
+    span { text-align: center; }
+    button:first-child { font-size: 16px; padding: 0 14px; }
+}
+
+.filters {
+    flex-wrap: wrap;
+    gap: 6px;
+    button { padding: 0 14px; font-size: 15px; }
+    button[aria-pressed="true"] { color: #183420; background: #f8ebd9; }
+}
+
+.grid {
+    padding: 12px 3vw 30px;
+    overflow: auto;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 45%), 1fr));
+    grid-auto-rows: max-content;
+    button { aspect-ratio: 1.45; border-radius: 8px; }
+}
+
+.stage {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    img { width: 100%; height: 100%; min-height: 0; object-fit: contain; cursor: zoom-in; }
+    &[data-zoom="true"] img { flex: none; width: 200%; height: 200%; cursor: zoom-out; }
+}
+
+.controls {
+    justify-content: center;
+    text-align: center;
+    button { font: 38px/1 Arial, sans-serif; background: #ffffff35; }
+    @media (min-width: 800px) {
+        button { position: absolute; top: 48%; left: 2%; background: #14251ddd; border: 1px solid #fff9; width: 56px; height: 56px; }
+        button:last-child { left: auto; right: 2%; }
+    }
+}
+
+@media (max-width: 700px) {
+    .preview {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: 2fr 1fr 1fr;
+        aspect-ratio: .77;
+        gap: 4px;
+        button:first-child { grid-area: 1 / 1 / 2 / 3; }
+    }
+    .gallery .show { position: static; justify-content: center; margin-top: 14px; }
+    .controls { justify-content: space-between; font-size: 14px; }
+    .toolbar { gap: 6px; }
+}

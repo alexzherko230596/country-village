@@ -37,19 +37,9 @@ p{
   margin: 0;
 }
 
-.carousel .slider-wrapper{
-  width: 50%;
-}
+html { scroll-padding-top: 104px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-.carousel li.thumb{
-  width: 90px;
-  height: inherit;
-  border: 3px solid #CFB594;
-}
-
-div.leaflet-bottom.leaflet-right{
-  display: none;
-}
 
 section{
   display: flex;
